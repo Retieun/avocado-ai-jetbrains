@@ -1,0 +1,28 @@
+<idea-plugin>
+    <id>dev.avocado.ai</id>
+    <name>Avocado AI</name>
+    <vendor>Avocado AI</vendor>
+    <description><![CDATA[
+        <p><b>Avocado AI</b> generates reviewable pytest tests for the Python function under the caret.</p>
+        <p>You review the generated tests before insertion. Avocado AI only sends the current function context to the configured OpenAI model.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.python</depends>
+
+    <actions>
+        <action id="AvocadoAI.GenerateTests"
+                class="dev.avocado.ai.actions.GenerateTestsAction"
+                text="Avocado AI: Generate Tests"
+                description="Generate pytest tests for the Python function under the caret">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable parentId="tools"
+                                 instance="dev.avocado.ai.settings.AvocadoConfigurable"
+                                 id="dev.avocado.ai.settings"
+                                 displayName="Avocado AI"/>
+    </extensions>
+</idea-plugin>
